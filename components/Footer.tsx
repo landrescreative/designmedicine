@@ -22,7 +22,7 @@ const Footer = () => {
             <img src="/designmedicine.svg" alt="Logo" className="w-32" />
           </div>
           {/* Links */}
-          <div className="flex space-x-4">
+          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-2 text-center md:flex md:w-auto md:flex-wrap md:justify-end md:gap-x-4 md:text-left">
             <Link href="/" className="hover:text-white underline">
               {t('home')}
             </Link>
