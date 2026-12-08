@@ -81,7 +81,7 @@
     "paragraph3": "I would recommend this to anyone looking for top-notch service."
   },
   "footer": {
-    "disclaimer": "We are a separate organization from Kiiko Matsumoto herself! To see her website or contact her please go to Kiikomatsumoto.com",
+    "disclaimer": "We are a separate organization from Kiiko Matsumoto herself!",
     "copyright": "Copyright © {year} Design Medicine. All rights reserved.",
     "home": "Home",
     "seminar": "Seminar",
@@ -716,10 +716,6 @@
         "label": "in-person editions"
       },
       {
-        "value": "+100",
-        "label": "practitioners trained"
-      },
-      {
         "value": "100%",
         "label": "hands-on clinical cases"
       }
@@ -1131,7 +1127,7 @@
       "priceNote": "per person · double occupancy",
       "badge": "Upcoming Experience · February 2027",
       "feeNote": "* 8.7% processing fee applies for card payments. Flights not included.",
-      "singleNote": "Single room upgrade: +USD  per person.",
+      "singleNote": "Single room upgrade: +USD 300 per person.",
       "phone": "+52 55 2191 8026 · text only",
       "payUrl": "https://buy.stripe.com/7sY7sK3SbdFG9cr9fk5ZC0q",
       "priceCardLabel": "Total investment",

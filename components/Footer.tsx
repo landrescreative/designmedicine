@@ -8,14 +8,14 @@ const Footer = () => {
   return (
     <footer className="bg-gray-800 text-gray-300 py-8 px-5 md:px-20 w-full">
       <div className="flex flex-col space-y-6">
-        {/* First Section - Phrase */}
+        {/* Disclaimer */}
         <div className="text-center flex justify-center items-center">
           <p className="text-lg font-light uppercase md:w-2/4">
             {t('disclaimer')}
           </p>
         </div>
         <hr className="border-gray-500 " />
-        {/* Second Section - Logo and Links */}
+        {/* Logo and Links */}
         <div className="flex flex-col md:flex-row items-center justify-between">
           {/* Logo */}
           <div className="mb-4 md:mb-0">

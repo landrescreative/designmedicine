@@ -595,6 +595,17 @@ const FacesAndWhales = () => {
                 </div>
               ))}
             </dl>
+
+            <a
+              href={t('hero.payUrl')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-9 inline-flex items-center justify-center gap-3 rounded-xl px-7 py-4 text-sm font-semibold uppercase tracking-[0.15em] transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12333C]"
+              style={{ backgroundColor: MUSTARD, color: INK }}
+            >
+              {t('cta.button')}
+              <FaArrowRight className="text-xs" />
+            </a>
           </div>
 
           <aside className="md:col-span-5">

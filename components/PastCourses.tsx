@@ -10,27 +10,8 @@ import { MdOutlineDateRange, MdOutlineTranslate } from 'react-icons/md';
 import { HiOutlineLocationMarker } from 'react-icons/hi';
 import EditionGallery from './EditionGallery';
 
-// Imágenes reales de las ediciones (public/past-courses/)
-const editionMedia = [
-  {
-    src: '/past-courses/edicion-2025.jpg',
-    width: 2000,
-    height: 1333,
-    ratio: 'aspect-[4/3]'
-  },
-  {
-    src: '/past-courses/edicion-2026.jpg',
-    width: 2000,
-    height: 1291,
-    ratio: 'aspect-[4/3]'
-  },
-  {
-    src: '/past-courses/edicion-taller.jpg',
-    width: 1400,
-    height: 850,
-    ratio: 'aspect-[16/10]'
-  }
-];
+// El archivo se muestra sin fotografías por indicación del cliente: cada
+// edición usa una ficha tipográfica en lugar de una imagen.
 
 type Edition = {
   year: string;
@@ -118,7 +99,7 @@ const PastCourses = () => {
             </a>
           </div>
 
-          <dl className="mt-14 grid grid-cols-3 divide-x divide-primary/15 border-y border-primary/15">
+          <dl className="mt-14 grid max-w-2xl grid-cols-2 divide-x divide-primary/15 border-y border-primary/15">
             {stats.map((stat) => (
               <div
                 key={stat.label}
@@ -155,17 +136,6 @@ const PastCourses = () => {
 
         <div className="mt-16 space-y-24 md:mt-20 md:space-y-32">
           {editions.map((edition, index) => {
-            const media = editionMedia[index] ?? editionMedia[0];
-            const detailKey = edition.link?.match(/\/past-courses\/(\d{4})$/)?.[1];
-            const editionStats = detailKey
-              ? ((
-                  t.raw(`details.${detailKey}.stats`) as {
-                    value: string;
-                    label: string;
-                  }[]
-                )?.[1] ?? null)
-              : null;
-
             return (
               <motion.article
                 key={edition.year + index}
@@ -176,27 +146,27 @@ const PastCourses = () => {
                 className="border-t border-primary/10 pt-10 md:pt-14"
               >
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-14">
-                  <figure className="relative md:col-span-7">
-                    <div className={`relative ${media.ratio} overflow-hidden rounded-tl-[2.5rem] rounded-br-[2.5rem] bg-primary/5 shadow-[0_18px_50px_-24px_rgba(91,116,123,0.55)]`}>
-                      <Image
-                        src={media.src}
-                        alt={edition.alt}
-                        fill
-                        sizes="(max-width: 768px) 92vw, 55vw"
-                        className="object-cover transition-transform duration-700 hover:scale-[1.04]"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/45 via-transparent to-transparent" />
-                      <figcaption className="absolute bottom-4 left-5 flex items-center gap-3 text-white">
-                        <span className="text-3xl font-light tracking-tight">
-                          {edition.year}
-                        </span>
-                        <span className="h-px w-6 bg-white/70" />
-                        <span className="text-[10px] uppercase tracking-[0.28em] text-white/90">
-                          {t('archive.caption')}
-                        </span>
-                      </figcaption>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-tl-[2.5rem] rounded-br-[2.5rem] border border-primary/10 bg-primary/[0.06] md:col-span-7">
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-4 rounded-tl-[1.8rem] rounded-br-[1.8rem] border border-primary/10"
+                    />
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-2 top-2 font-serif text-[8rem] leading-none text-primary/[0.06] md:text-[11rem]"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+                      <span className="font-serif text-5xl font-light leading-none text-primary md:text-6xl">
+                        {edition.year}
+                      </span>
+                      <span className="h-px w-10 bg-primary/25" />
+                      <span className="text-[10px] uppercase tracking-[0.26em] text-slate-500">
+                        {edition.location}
+                      </span>
                     </div>
-                  </figure>
+                  </div>
 
                   <div className="md:col-span-5">
                     <div className="flex items-center gap-3">
@@ -236,21 +206,11 @@ const PastCourses = () => {
                         </li>
                       ))}
                     </ul>
-
-                    {edition.link && (
-                      <Link
-                        href={edition.link}
-                        className="group mt-7 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.18em] text-primary"
-                      >
-                        {edition.linkLabel}
-                        <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
-                      </Link>
-                    )}
                   </div>
                 </div>
 
                 <div className="mt-8 grid grid-cols-1 gap-6 border-t border-primary/15 pt-6 md:mt-10 md:grid-cols-12 md:items-start md:gap-8">
-                  <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:col-span-8 md:gap-x-8 xl:grid-cols-4">
+                  <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:col-span-12 md:gap-x-8 xl:grid-cols-4">
                     <div>
                       <dt className="text-[10px] uppercase tracking-[0.2em] text-slate-400">
                         {t('labels.schedule')}
@@ -288,17 +248,6 @@ const PastCourses = () => {
                       </dd>
                     </div>
                   </dl>
-
-                  <div className="md:col-span-4">
-                    <p className="text-xs leading-relaxed text-slate-400">
-                      {edition.footnote}
-                    </p>
-                    {editionStats && (
-                      <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-secondary">
-                        {editionStats.value} {editionStats.label}
-                      </p>
-                    )}
-                  </div>
                 </div>
               </motion.article>
             );
@@ -309,14 +258,20 @@ const PastCourses = () => {
       {/* CITA */}
       <section className="border-y border-primary/15 bg-secondary/[0.06]">
         <blockquote className="mx-auto w-11/12 max-w-3xl py-16 text-center md:py-20">
-          <span
-            aria-hidden
-            className="block font-serif text-5xl leading-none text-secondary/50"
-          >
-            &ldquo;
-          </span>
           <p className="mt-3 font-serif text-xl leading-relaxed text-primary md:text-3xl">
+            <span
+              aria-hidden
+              className="font-serif text-3xl leading-none text-secondary/60 md:text-4xl"
+            >
+              &ldquo;
+            </span>
             {t('quote.text')}
+            <span
+              aria-hidden
+              className="font-serif text-3xl leading-none text-secondary/60 md:text-4xl"
+            >
+              &rdquo;
+            </span>
           </p>
           <footer className="mt-6 text-[11px] uppercase tracking-[0.3em] text-slate-500">
             {t('quote.author')}
