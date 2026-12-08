@@ -19,12 +19,12 @@ const AboutKiiko: React.FC<AboutTeacherProps> = ({ abouttitle, aboutdes }) => {
         <motion.figure initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }} className="md:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden rounded-tl-[2.5rem] rounded-br-[2.5rem] bg-[#12333C]/10">
             <Image
-              src="/past-courses/extras/face-reading.jpg"
+              src="/3Y9P7981.jpg"
               alt={abouttitle}
               fill
               sizes="(max-width: 768px) 92vw, 38vw"
               className="object-cover"
-              style={{ objectPosition: '72% center' }}
+              style={{ objectPosition: '32% center' }}
             />
           </div>
         </motion.figure>
